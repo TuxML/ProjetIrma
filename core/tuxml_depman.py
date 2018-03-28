@@ -1,4 +1,13 @@
 #!/usr/bin/python3
+
+
+## @file tuxml_depMan.py
+#  @author LE FLEM Erwan, LEBRETON Mickaël, MERZOUK Fahim
+#  @copyright Apache License 2.0
+#  @brief blabla
+#  @details bloblo
+
+
 import subprocess
 import shutil
 import tuxml_common as tcom
@@ -6,13 +15,22 @@ import tuxml_settings as tset
 import tuxml_depLog as tdepl
 
 tdepLogger = tdepl
-# author : LEBRETON Mickael, LE FLEM Erwan, MERZOUK Fahim
+
+
+## @author  LEBRETON Mickael, LE FLEM Erwan, MERZOUK Fahim
 #
-# Find the missing packages
+#  @brief   Find the missing packages
+#  @details TODO
 #
-# return value :
-#   -1 package not found
-#    0 installation OK
+#  @param   missing_files BLABLA
+#  @param   missing_packages BLOBLO
+#
+#  @returns -1 package not found
+#  @returns  0 all dependencies were built
+#
+#  @warning Sometimes the  output gives  several packages. The program takes the
+#  first one and check if the package is already installed. If not, tuxml
+#  installs it. Else it installs the next one.
 def build_dependencies(missing_files, missing_packages):
     cmds = {
         "apt-get" : ["apt-file search {}", "dpkg-query -l | grep {}"],

@@ -1,5 +1,13 @@
 #!/usr/bin/python3
 
+
+## @file tuxml_sendDB.py
+#  @author LE LURON Pierre, LEBRETON Mickaël
+#  @copyright Apache License 2.0
+#  @brief blabla
+#  @details bloblo
+
+
 import time
 import os
 import MySQLdb
@@ -11,13 +19,13 @@ import tuxml_settings as tset
 import tuxml_environment as tenv
 
 
-# author : LE LURON Pierre
+## @author  LE LURON Pierre
 #
-# Returns the size of the newly compiled kernel
+#  @brief   Get the size of the newly compiled kernel
+#  @details TODO
 #
-# return value :
-#   0 - can't find kernel image
-#   x - size of kernel in bytes
+#  @returns  0 can't find kernel image
+#  @returns >0 size of kernel in bytes
 def get_kernel_size():
     possible_filenames = ["vmlinux", "vmlinux.bin", "vmlinuz", "zImage", "bzImage"]
     for filename in possible_filenames:
@@ -27,14 +35,18 @@ def get_kernel_size():
     return 0
 
 
-# author : LEBRETON Mickaël
+## @author  LEBRETON Mickaël
 #
-# Function used to upload logfiles on the server
-# /!\ CURRENTLY NOT IN USE /!\
+#  @brief   Function used to upload logfiles on the server with SFTP protocole
+#  @details TODO
 #
-# return value :
-#   -1 Fail
-#    0 Sucess
+#  @param   logfiles table containing path to log files
+#  @param   date the today date
+#
+#  @returns -1 can't upload log files on server
+#  @returns  0 all files were uploaded successfully
+#
+#  @warning Currently not in use
 def file_upload(logfiles, date):
     tcom.pprint(2, "Uploading log files to server")
     paramiko.util.log_to_file(tset.SFTP_LOGS)
@@ -64,13 +76,16 @@ def file_upload(logfiles, date):
         return -1
 
 
-# author : LE LURON Pierre, LEBRETON Mickaël
+## @author  LE LURON Pierre, LEBRETON Mickaël
 #
-# Sends compilation results to the mysql db
+#  @brief   Sends compilation and boot results to the mysql db
+#  @details TODO
 #
-# return value :
-#   -1 Fail
-#    0 Sucess
+#  @param   compile_time compilation time
+#  @param   boot_time boot time
+#
+#  @returns -1 can't send info to db
+#  @returns  0 successfully sent info to db
 def send_data(compile_time, boot_time):
     tcom.pprint(2, "Sending compilation and test results to database")
 
@@ -135,8 +150,11 @@ def send_data(compile_time, boot_time):
         return -1
 
 
-
-if __name__ == "__main__":
+## @author  LEBRETON Mickaël
+#
+#  @brief   Main function, do not use, only for debugging
+#  @details TODO
+def main():
     msg = "TuxML send script - Use only for testss"
 
     p_help  = "path to the Linux source directory"
@@ -160,3 +178,7 @@ if __name__ == "__main__":
 
     tset.TUXML_ENV = tenv.get_environment_details()
     send_data(123, 456)
+
+
+if __name__ == "__main__":
+    main()

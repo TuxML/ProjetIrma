@@ -1,5 +1,13 @@
 #!/usr/bin/python3
 
+
+## @file tuxml.py
+#  @author LEBRETON Mickaël
+#  @copyright Apache License 2.0
+#  @brief blabla
+#  @details bloblo
+
+
 import os
 import sys
 import subprocess
@@ -16,13 +24,16 @@ import tuxml_bootCheck as tbch
 import tuxml_argshandler as targs
 
 
-# author : LEBRETON Mickael
+## @author  LEBRETON Mickaël
 #
-# This function installs the missing packages
+#  @brief   This function installs the missing packages
+#  @details TODO
 #
-# return value :
-#   -1 package(s) not found
-#    0 installation OK
+#  @param   missing_files BLABLA
+#  @param   missing_packages BLOBLO
+#
+#  @returns -1 package(s) not found
+#  @returns  0 installation OK
 def install_missing_packages(missing_files, missing_packages):
     if tdep.build_dependencies(missing_files, missing_packages) != 0:
         return -1
@@ -33,14 +44,16 @@ def install_missing_packages(missing_files, missing_packages):
     return 0
 
 
-# author : LEBRETON Mickael
+## @author  LEBRETON Mickaël
 #
-# This function analyzes the error log file and try to find the missing packages
-# and the missings files
+#  @brief   Analyzes the error log file and try to find the missing packages and files
+#  @details TODO
 #
-# return value :
-#   -1 the program wasn't able to find the missing package(s)
-#    0 the program was able to find the missing package(s)
+#  @param   missing_files BLABLA
+#  @param   missing_packages BLOBLO
+#
+#  @returns -1 the program wasn't able to find the missing package(s)
+#  @returns  0 the program was able to find the missing package(s)
 def log_analysis(missing_files, missing_packages):
     tcom.pprint(2, "Analyzing error log file")
 
@@ -70,14 +83,13 @@ def log_analysis(missing_files, missing_packages):
         return -1
 
 
-# author : LEBRETON Mickael
+## @author  LEBRETON Mickaël
 #
-# This  function  starts the  compilation and redirects  the  logs to  the files
-# std.logs and err.logs
+#  @brief   Start the compilation and redirect the logs to std.log and err.log
+#  @details TODO
 #
-# return value :
-#   -1 compilation has failed
-#    0 no error (time to compile in seconds)
+#  @returns -1 compilation has failed
+#  @returns  0 no error (time to compile in seconds)
 def compilation():
     tcom.pprint(2, "Compilation in progress")
 
@@ -97,6 +109,15 @@ def compilation():
         return -1
 
 
+## @author  LEBRETON Mickaël
+#
+#  @brief   Init the environment compilation, the package manager and update the system
+#  @details TODO
+#
+#  @returns -3 failed to installed default dependencies
+#  @returns -2 failed to update system
+#  @returns -1 package manager not found
+#  @returns  0 no error (time to compile in seconds)
 def init_launcher():
     # get environment details
     tset.TUXML_ENV = tenv.get_environment_details()
@@ -117,13 +138,17 @@ def init_launcher():
     return 0
 
 
-# author : LEBRETON Mickael
+## @author  LEBRETON Mickaël
 #
-# [description]
+#  @brief   Generate the kconfig file
+#  @details TODO
 #
-# return value :
-#   -1 Unable to generate KCONFIG
-#    0 no error
+#  @param   Kconfig Kconfig given as a seed or a path to an existing config file (optional)
+#
+#  @returns -3 failed to installed default dependencies
+#  @returns -2 failed to update system
+#  @returns -1 package manager not found
+#  @returns  0 no error (time to compile in seconds)
 def gen_config(Kconfig=None):
     if Kconfig:
         try:
@@ -153,13 +178,12 @@ def gen_config(Kconfig=None):
     return 0
 
 
-# author : LE LURON Pierre
+## @author  LE LURON Pierre
 #
-# [description]
+#  @brief   Display a progress bar
+#  @details TODO
 #
-# return value :
-#   -1
-#    0
+#  @param   p blabla
 def progress_bar(p):
     if p > 100: p = 100
     if p < 0: p = 0
@@ -172,13 +196,13 @@ def progress_bar(p):
     print("] " + str(int(p)) + "%", end="", flush=True)
 
 
-# author : LEBRETON Mickael
+## @author  LEBRETON Mickaël
 #
-# [description]
+#  @brief   Launch the compilation
+#  @details TODO
 #
-# return value :
-#   -1
-#    0
+#  @returns -1 Failed to send results on the database
+#  @returns >0 The compilation ID
 def launcher():
     start_compil_time = time.time()
     install_time = 0
@@ -216,7 +240,6 @@ def launcher():
         start_time = time.time()
         status = tbch.boot_try()
         end_time = time.time()
-        boot_time = -1
         if status == 0:
             boot_time = end_time - start_time
         else:
@@ -232,9 +255,14 @@ def launcher():
     return cid
 
 
-# author : LEBRETON Mickael
+## @author  LEBRETON Mickaël
 #
-# Main function
+#  @brief   Main function
+#  @details TODO
+#
+#  @todo Lorsqu'on utilise le mod incrémentale il faut sauvegarder les fichiers
+#  de la compilation d'origine dans un autre dossier puis les charger à chaque
+#  nouvelle compilation incrémentale
 def main():
     targs.args_handler()
 
@@ -248,15 +276,12 @@ def main():
     if tset.BASE_CONFIG_ID < 0:
         sys.exit(-1)
 
-    # TODO : sauvegarder les fichiers de compilation dans un autre dossier
-
     for i in range(0, tset.INCITERS):
         tset.INCREMENTAL_MOD = 1
         tcom.pprint(2, "Launching incremental compilation #" + str(i + 1))
         gen_config()
         if launcher() < 0:
             sys.exit(-1)
-        # TODO : charger les fichiers de la compilation base
 
     sys.exit(0)
 

@@ -1,3 +1,10 @@
+## @file tuxml_common.py
+#  @author LE FLEM Erwan, LEBRETON Mickaël, MERZOUK Fahim
+#  @copyright Apache License 2.0
+#  @brief blabla
+#  @details bloblo
+
+
 import subprocess
 import shutil
 import time
@@ -5,9 +12,10 @@ import sys
 import tuxml_settings as tset
 
 
-# author : LEBRETON Mickael
+## @author  LEBRETON Mickaël
 #
-# Pretty Printer which allow us to print the date in VERBOSE mod
+#  @brief   Pretty Printer which allow us to print the date in VERBOSE mod
+#  @details TODO
 def pprint(s, message):
     code = [
         tset.LIGHT_GREEN,     # success
@@ -31,13 +39,13 @@ def pprint(s, message):
         print(date + func + msg)
 
 
-# authors : LE FLEM Erwan, MERZOUK Fahim
+## @author  LE FLEM Erwan, MERZOUK Fahim
 #
-# Get the package manager presents on the system
+#  @brief   Get the package manager presents on the system
+#  @details TODO
 #
-# return value :
-#    String The name of the first supported package manager
-#    None   If no supported packages manager has been found
+#  @returns String The name of the first supported package manager
+#  @returns None   If no supported packages manager has been found
 def get_package_manager():
     pprint(2, "Finding package manager")
 
@@ -51,14 +59,14 @@ def get_package_manager():
     return None
 
 
-# authors : LE FLEM Erwan, MERZOUK Fahim, LEBRETON Mickaël
+## @author  LE FLEM Erwan, MERZOUK Fahim, LEBRETON Mickaël
 #
-# Install the list of given packages
+#  @brief   Install the list of given packages
+#  @details TODO
 #
-# return value :
-#   -2 Package manager not supported
-#   -1 Unable to install the packages
-#    0 Successfull install
+#  @returns -2 Package manager not supported
+#  @returns -1 Unable to install the packages
+#  @returns  0 Successfull install
 def install_packages(missing_packages):
     pprint(2, "Installing packages : " + " ".join(missing_packages))
 
@@ -81,18 +89,17 @@ def install_packages(missing_packages):
         return 0
 
 
-# authors : LE FLEM Erwan, MERZOUK Fahim, LEBRETON Mickaël
+## @author  LE FLEM Erwan, MERZOUK Fahim, LEBRETON Mickaël
 #
-# Update the package database
+#  @brief   Update the package database
+#  @details TODO
 #
-# return value :
-#   -1 Unable to update the package databate
-#    0 Successfull update
+#  @returns -1 Unable to update the package databate
+#  @returns  0 Successfull update
+#
+#  @todo check on https://wiki.archlinux.org/index.php/System_maintenance#Partial_upgrades_are_unsupported
+#  about potential issues using -Sy instead of -Syu before installing pkgs.
 def update_system():
-    # TODO : check on
-    # https://wiki.archlinux.org/index.php/System_maintenance#Partial_upgrades_are_unsupported
-    # about potential issues using -Sy instead of -Syu before installing pkgs.
-
     pprint(2, "Updating packages repositories")
 
     manager_to_cmd = {

@@ -1,3 +1,10 @@
+## @file tuxml_argshandler.py
+#  @author LEBRETON Mickaël
+#  @copyright Apache License 2.0
+#  @brief blabla
+#  @details bloblo
+
+
 import os
 import sys
 import subprocess
@@ -7,9 +14,10 @@ import tuxml_settings as tset
 import tuxml_environment as tenv
 
 
-# author : LEBRETON Mickael
+## @author  LEBRETON Mickaël
 #
-# This function handles the arguments of the ./tuxml.py command
+#  @brief   This function handles the arguments of the ./tuxml.py command
+#  @details TODO
 def args_handler():
     msg  = "Welcome, this is the TuxML core program.\n\n"
 
@@ -44,7 +52,7 @@ def args_handler():
 
     parser = argparse.ArgumentParser(description=msg, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("source_path",     help=p_help)
-    parser.add_argument("-v", "--verbose", help=v_help, type=int, choices=range(1,5))
+    parser.add_argument("-v", "--verbose", help=v_help, type=int, choices=range(1,5), nargs=1)
     parser.add_argument("-V", "--version", help=V_help, action='version', version='%(prog)s pre-alpha v0.2')
     parser.add_argument("-c", "--cores",   help=c_help, type=int, metavar="NB_CORES")
     parser.add_argument("-d", "--debug",   help=d_help, type=str, metavar="KCONFIG")
