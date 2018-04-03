@@ -2,10 +2,11 @@
 
 
 ## @file tuxml_sendDB.py
-#  @author LE LURON Pierre, LEBRETON Mickaël
+#  @author LE LURON Pierre
+#  @author LEBRETON Mickaël
 #  @copyright Apache License 2.0
-#  @brief blabla
-#  @details bloblo
+#  @brief TODO
+#  @details TODO
 
 
 import time
@@ -41,7 +42,7 @@ def get_kernel_size():
 #  @details TODO
 #
 #  @param   logfiles table containing path to log files
-#  @param   date the today date
+#  @param   date the date
 #
 #  @returns -1 can't upload log files on server
 #  @returns  0 all files were uploaded successfully
@@ -76,7 +77,8 @@ def file_upload(logfiles, date):
         return -1
 
 
-## @author  LE LURON Pierre, LEBRETON Mickaël
+## @author  LE LURON Pierre
+#  @author  LEBRETON Mickaël
 #
 #  @brief   Sends compilation and boot results to the mysql db
 #  @details TODO

@@ -1,9 +1,10 @@
 #!/usr/bin/python3
 
 ## @file tuxml_depLog.py
-#  @author LE FLEM Erwan, MERZOUK Fahim
+#  @author LE FLEM Erwan
+#  @author MERZOUK Fahim
 #  @copyright Apache License 2.0
-#  @brief blabla
+#  @brief TODO
 #  @details Log util intented to log the resolving of missing dependencies.
 #  For each missing file durring the compilation, we want to log  which packages
 #  we downloaded to obtains this file.
@@ -21,25 +22,27 @@ status = dict()
 candidates = dict()
 
 
-## @author  LE FLEM Erwan, MERZOUK Fahim
+## @author  LE FLEM Erwan
+#  @author  MERZOUK Fahim
 #
 #  @brief   TODO
 #  @details TODO
 #
-#  @param   missing_file BLABLA
-#  @param   missing_packages BLOBLO
+#  @param   missing_file TODO
+#  @param   missing_packages TODO
 def log_candidates_packages(missing_file, missing_packages):
     candidates[missing_file] = missing_packages
 
 
-## @author  LE FLEM Erwan, MERZOUK Fahim
+## @author  LE FLEM Erwan
+#  @author  MERZOUK Fahim
 #
 #  @brief   Log the installation of the given missing package to solve the dependencie
 #  to the given missing file.
 #  @details TODO
 #
-#  @param   missing_file BLABLA
-#  @param   missing_package BLOBLO
+#  @param   missing_file TODO
+#  @param   missing_package TODO
 #
 #  @warning You should really call this method in the same order you download the
 #  given missing package as the order is relevent.
@@ -55,13 +58,14 @@ def log_install(missing_file, missing_package):
         log[missing_file] = mapping
 
 
-## @author  LE FLEM Erwan, MERZOUK Fahim
+## @author  LE FLEM Erwan
+#  @author  MERZOUK Fahim
 #
 #  @brief   Log the success or the faillure for resolving the given missing file
 #  @details TODO
 #
-#  @param   missing_file BLABLA
-#  @param   isSuccess BLOBLO
+#  @param   missing_file TODO
+#  @param   isSuccess TODO
 def log_status(missing_file, isSuccess):
     status[missing_file] = isSuccess
 
@@ -85,7 +89,8 @@ def export_as_csv():
             writer.writerow({"Missing files encountered" : k, "Missing packages installed" : log[k], "Resolution successfull":status[k]})
 
 
-## @author  LE FLEM Erwan, MERZOUK Fahim
+## @author  LE FLEM Erwan
+#  @author  MERZOUK Fahim
 #
 #  @brief   TODO
 #  @details TODO

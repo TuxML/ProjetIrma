@@ -1,8 +1,10 @@
 ## @file tuxml_common.py
-#  @author LE FLEM Erwan, LEBRETON Mickaël, MERZOUK Fahim
+#  @author LE FLEM Erwan
+#  @author LEBRETON Mickaël
+#  @author MERZOUK Fahim
 #  @copyright Apache License 2.0
-#  @brief blabla
-#  @details bloblo
+#  @brief TODO
+#  @details TODO
 
 
 import subprocess
@@ -18,17 +20,17 @@ import tuxml_settings as tset
 #  @details TODO
 def pprint(s, message):
     code = [
-        tset.LIGHT_GREEN,     # success
-        tset.LIGHT_RED,       # error
-        tset.WHITE,           # default
-        tset.GRAY,            # debug
-        tset.LIGHT_ORANGE     # warning
+        tset.COLORS["light_green"],  # success
+        tset.COLORS["light_red"],    # error
+        tset.COLORS["white"],        # default
+        tset.COLORS["gray"],         # debug
+        tset.COLORS["light_orange"]  # warning
     ]
 
-    NC = tset.WHITE
+    NC = tset.COLORS["white"]
 
-    date    = tset.LIGHT_BLUE_1 + time.strftime("[%Y-%m-%d %H:%M:%S GMT] ", time.localtime(time.time()))
-    func    = tset.GRAY + "[" + sys._getframe(1).f_code.co_name + "] "
+    date    = tset.COLORS["light_blue_1"] + time.strftime("[%Y-%m-%d %H:%M:%S GMT] ", time.localtime(time.time()))
+    func    = tset.COLORS["gray"] + "[" + sys._getframe(1).f_code.co_name + "] "
     msg     = code[s] + message + NC
 
     if tset.VERBOSE == 1:
@@ -39,7 +41,8 @@ def pprint(s, message):
         print(date + func + msg)
 
 
-## @author  LE FLEM Erwan, MERZOUK Fahim
+## @author  LE FLEM Erwan
+#  @author  MERZOUK Fahim
 #
 #  @brief   Get the package manager presents on the system
 #  @details TODO
@@ -59,7 +62,9 @@ def get_package_manager():
     return None
 
 
-## @author  LE FLEM Erwan, MERZOUK Fahim, LEBRETON Mickaël
+## @author  LE FLEM Erwan
+#  @author  LEBRETON Mickaël
+#  @author  MERZOUK Fahim
 #
 #  @brief   Install the list of given packages
 #  @details TODO
@@ -89,7 +94,9 @@ def install_packages(missing_packages):
         return 0
 
 
-## @author  LE FLEM Erwan, MERZOUK Fahim, LEBRETON Mickaël
+## @author  LE FLEM Erwan
+#  @author  LEBRETON Mickaël
+#  @author  MERZOUK Fahim
 #
 #  @brief   Update the package database
 #  @details TODO
@@ -111,7 +118,6 @@ def update_system():
         "zypper": " refresh"
     }
 
-    print(tset.GRAY, end='')
     status = subprocess.call([tset.PKG_MANAGER + manager_to_cmd[tset.PKG_MANAGER]], stdout=tset.OUTPUT, stderr=tset.OUTPUT, shell=True)
 
     if status != 0:

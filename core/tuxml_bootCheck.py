@@ -4,8 +4,8 @@
 ## @file tuxml_bootCheck.py
 #  @author CHEDOTAL Corentin
 #  @copyright Apache License 2.0
-#  @brief blabla
-#  @details bloblo
+#  @brief TODO
+#  @details TODO
 
 
 import subprocess

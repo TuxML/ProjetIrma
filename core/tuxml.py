@@ -4,8 +4,8 @@
 ## @file tuxml.py
 #  @author LEBRETON Mickaël
 #  @copyright Apache License 2.0
-#  @brief blabla
-#  @details bloblo
+#  @brief TODO
+#  @details TODO
 
 
 import os
@@ -29,8 +29,8 @@ import tuxml_argshandler as targs
 #  @brief   This function installs the missing packages
 #  @details TODO
 #
-#  @param   missing_files BLABLA
-#  @param   missing_packages BLOBLO
+#  @param   missing_files TODO
+#  @param   missing_packages TODO
 #
 #  @returns -1 package(s) not found
 #  @returns  0 installation OK
@@ -49,8 +49,8 @@ def install_missing_packages(missing_files, missing_packages):
 #  @brief   Analyzes the error log file and try to find the missing packages and files
 #  @details TODO
 #
-#  @param   missing_files BLABLA
-#  @param   missing_packages BLOBLO
+#  @param   missing_files TODO
+#  @param   missing_packages TODO
 #
 #  @returns -1 the program wasn't able to find the missing package(s)
 #  @returns  0 the program was able to find the missing package(s)
@@ -149,7 +149,7 @@ def init_launcher():
 #  @returns -2 failed to update system
 #  @returns -1 package manager not found
 #  @returns  0 no error (time to compile in seconds)
-def gen_config(Kconfig=None):
+def gen_config(Kconfig=""):
     if Kconfig:
         try:
             # debug config with given KCONFIG_SEED
@@ -183,7 +183,7 @@ def gen_config(Kconfig=None):
 #  @brief   Display a progress bar
 #  @details TODO
 #
-#  @param   p blabla
+#  @param   p TODO
 def progress_bar(p):
     if p > 100: p = 100
     if p < 0: p = 0

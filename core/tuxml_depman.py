@@ -1,11 +1,13 @@
 #!/usr/bin/python3
 
 
-## @file tuxml_depMan.py
-#  @author LE FLEM Erwan, LEBRETON Mickaël, MERZOUK Fahim
+## @file tuxml_depman.py
+#  @author LE FLEM Erwan
+#  @author LEBRETON Mickaël
+#  @author MERZOUK Fahim
 #  @copyright Apache License 2.0
-#  @brief blabla
-#  @details bloblo
+#  @brief TODO
+#  @details TODO
 
 
 import subprocess
@@ -14,23 +16,28 @@ import tuxml_common as tcom
 import tuxml_settings as tset
 import tuxml_depLog as tdepl
 
+
+## Unique logger
 tdepLogger = tdepl
 
 
-## @author  LEBRETON Mickael, LE FLEM Erwan, MERZOUK Fahim
+## @author  LE FLEM Erwan
+#  @author  LEBRETON Mickael
+#  @author  MERZOUK Fahim
 #
 #  @brief   Find the missing packages
 #  @details TODO
 #
-#  @param   missing_files BLABLA
-#  @param   missing_packages BLOBLO
+#  @param   missing_files TODO
+#  @param   missing_packages TODO
 #
 #  @returns -1 package not found
 #  @returns  0 all dependencies were built
 #
-#  @warning Sometimes the  output gives  several packages. The program takes the
-#  first one and check if the package is already installed. If not, tuxml
-#  installs it. Else it installs the next one.
+#  @warning Sometimes the  `apt-file search` command (or equivalent) gives several
+#  packages. The program takes the first one and check if the package is already
+#  installed. If not, tuxml installs it. Else it installs the next one until all
+#  the package from the command above were installed.
 def build_dependencies(missing_files, missing_packages):
     cmds = {
         "apt-get" : ["apt-file search {}", "dpkg-query -l | grep {}"],
@@ -90,12 +97,15 @@ def build_dependencies(missing_files, missing_packages):
     tcom.pprint(0, "Dependencies built")
     return 0
 
-# authors : LE FLEM Erwan, MERZOUK Fahim
+## @author  LE FLEM Erwan
+#  @author  MERZOUK Fahim
 #
-# Check which package are preinstalled amongst the list of given package.
-# Useful to know which of the dependencies where already installed.
-# return
-# the list of already installed package amongst the list of given package.
+#  @brief   Check which package are preinstalled amongst the list of given package
+#  @details Useful to know which of the dependencies where already installed
+#
+#  @param dependencies list of packages
+#
+#  @returns list of already installed package amongt the list of given package
 def get_installed_packages(dependencies):
     installed_packages = list()
 
@@ -120,6 +130,14 @@ def get_installed_packages(dependencies):
     return installed_packages
 
 
+## @author LE FLEM Erwan
+#  @author MERZOUK Fahim
+#
+#  @brief   Install minimal dependencies required to compile the kernel
+#  @details TODO
+#
+#  @returns -1 Unable to install minimal dependencies
+#  @returns  0 Minimal dependencies successfully installed
 def install_minimal_dependencies():
     tcom.pprint(2, "Installing minimal dependencies")
     minimal_pkgs = ["gcc", "make", "binutils", "util-linux", "e2fsprogs", "bc"]
@@ -132,13 +150,13 @@ def install_minimal_dependencies():
         return 0
 
 
-# authors : LE FLEM Erwan, MERZOUK Fahim    output
-#    output
-# Install packages of required dependencies to compile the kernel
+## @author LE FLEM Erwan
+#  @author FAHIM Merzouk
 #
-# return
-#   -1 Unable to install some packages
-#    0 succes
+#  @brief  Install default dependencies required to compile the kernel
+#
+#  @returns -1 Unable to install some packages
+#  @returns  0 Successfull installation
 def install_default_dependencies():
     if (install_minimal_dependencies() != 0):
         return -1
