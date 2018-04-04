@@ -16,42 +16,36 @@ import tuxml_settings as tset
 def boot_try():
 	tcom.pprint(2, "Launching boot test on kernel")
 
-	try:
-		sbStatus = subprocess.call(["mkinitramfs","-o", tset.PATH + "/arch/x86_64/boot/initrd.img-4.13.3"], stdout=tset.OUTPUT, stderr=tset.OUTPUT)
-	except FileNotFoundError:
-		sbStatus = -1;
-
 	cmd = "qemu-system-x86_64"
-	if sbStatus == 0:
-		procId = subprocess.Popen([cmd, "-kernel", tset.PATH + "/arch/x86_64/boot/bzImage", "-initrd", tset.PATH + "/arch/x86_64/boot/initrd.img-4.13.3", "-m", "1G", "-append", "console=ttyS0,38400", "-serial", "file:serial.out"], stdout=tset.OUTPUT, stderr=tset.OUTPUT)
+	
+	procId = subprocess.Popen([cmd, "-kernel", tset.PATH + "/arch/x86_64/boot/bzImage", "-initrd", "utils/initramfs-busybox-x86.cpio.gz", "-m", "1G", "-append", "console=ttyS0", "-serial", "file:serial.out"], stdout=tset.OUTPUT, stderr=tset.OUTPUT)
 
-		rndCounter = 1
-		status = 1
+	rndCounter = 1
+	status = 1
 
-		time.sleep(5)
-		outFile = open("serial.out",mode='r')
+	time.sleep(5)
+	outFile = open("serial.out",mode='r')
 
-		while status == 1:
-			time.sleep(10)
-			# tcom.pprint(3, "Reading output file for boot end, attempt".format(rndCounter))
-			fileData = outFile.read()
+	while status == 1:
+		time.sleep(10)
+		# tcom.pprint(3, "Reading output file for boot end, attempt".format(rndCounter))
+		fileData = outFile.read()
 
-			if re.search("(initramfs)", fileData):
-				tcom.pprint(0, "Shell detected, kernel successfully booted")
-				status = 0
+		if re.search("/ #", fileData):
+			tcom.pprint(0, "Shell detected, kernel successfully booted")
+			status = 0
 
-			if re.search("end Kernel panic", fileData):
-				tcom.pprint(1, "Kernel panic detected, kernel probably failed to boot")
-				status = -1
+		if re.search("end Kernel panic", fileData):
+			tcom.pprint(1, "Kernel panic detected, kernel probably failed to boot")
+			status = -1
 
-			if rndCounter == 11: # default 51
-				tcom.pprint(1, "More than 60 attempts at reading, possible infinite loop in boot process, interrupting")
-				status = -2
+		if rndCounter == 61:
+			tcom.pprint(1, "More than 60 attempts at reading, possible infinite loop in boot process, interrupting")
+			status = -2
 
-			rndCounter = rndCounter + 1
+		rndCounter = rndCounter + 1
 
-		procId.terminate() # <-- terminate the process
-		outFile.close()
-		return status
-	else:
-		return -3
+
+	procId.terminate() # <-- terminate the process
+	outFile.close()
+	return status
