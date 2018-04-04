@@ -1,6 +1,13 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
 
+## @file tuxml_bootCheck.py
+#  @author CHEDOTAL Corentin
+#  @copyright Apache License 2.0
+#  @brief TODO
+#  @details TODO
+
+
 import subprocess
 import time
 import re
@@ -8,11 +15,17 @@ import tuxml_common as tcom
 import tuxml_settings as tset
 
 
-# Function used to boot up a given kernel
-# WARNING : USES qemu-system-x86_64 !
-# path is the path to the sources of the kernel
-# Returns 0 if the kernel did boot, -1 if it did not and -2 if the check timed out
-# Return -3 if the subprocess call failed for whatever reason
+## @author  CHEDOTAL Corentin
+#
+#  @brief   Function used to boot up a given kernel
+#  @details TODO
+#
+#  @returns -3 the subprocess call failed for whatever reason
+#  @returns -2 the check timed out
+#  @returns -1 the kernel did not boot
+#  @returns  0 successfull boot
+#
+#  @warning USES qemu-system-x86_64 !
 def boot_try():
 	tcom.pprint(2, "Launching boot test on kernel")
 

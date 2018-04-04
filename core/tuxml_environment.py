@@ -14,6 +14,16 @@
 #   See the License for the specific language governing permissions and
 #   limitations under the License.
 
+
+## @file tuxml_environment.py
+#  @author LE FLEM Erwan
+#  @author LEBRETON Mickaël
+#  @copyright Apache License 2.0
+#  @brief tuxml_environment  is  a basic  utilitary to retreieve informations
+#  about the local machine, like the distribution, the kernel version or CPU info...
+#  @details TODO
+
+
 import os
 import subprocess
 import multiprocessing
@@ -23,28 +33,21 @@ import tuxml_settings as tset
 import tuxml_common as tcom
 
 
-# tuxml_environment  is  a basic  utilitary to retreieve informations  about the
-# local machine, like the distribution, the kernel version or CPU info...
-
-# TODO pretty printer pour les dicos
-
-
-# author : LE FLEM Erwan
+## @author LE FLEM Erwan
 #
-# retrieve informations about the operating system and return those in a form of
-# a dictionary (with string both for keys and values).
+#  @brief retrieve informations about the operating system and return those in a
+#  form of a dictionary (with string both for keys and values).
 #
-# For example, print(get_os_details()["kernel"]) will display the kernel version.
+#  @details For example, print(get_os_details()["kernel"]) will display the kernel
+#  version.
+#  The keys of the returned dictionary are :
+#    - os The name of the System, e.g Linux.
+#    - distribution The specific distribution e.g Debian, Arch, and so on...
+#    - version The version of the distribution, currently  it only  return an empty
+#      string.
+#    - kernel the version of the kernel
 #
-# The keys of the returned dictionary are :
-#   - os The name of the System, e.g Linux.
-#   - distribution The specific distribution e.g Debian, Arch, and so on...
-#   - version The version of the distribution, currently  it only  return an empty
-#     string.
-#   - kernel the version of the kernel
-#
-# return value :
-#   system The dictionary
+#  @returns A dictionary with the keys listed above
 def get_os_details():
     system = {
         "os": os.uname().sysname,
@@ -55,12 +58,24 @@ def get_os_details():
     return system
 
 
+## @author TODO
+#
+#  @brief TODO
+#  @details TODO
+#
+#  @retuns TODO
 def __get_partition():
         path = os.path.dirname(os.path.abspath( __file__ ))
         result = subprocess.check_output(["stat", "--format=%m", path], universal_newlines=True)
         return result.split('\n')[0].strip()
 
 
+## @author TODO
+#
+#  @brief TODO
+#  @details TODO
+#
+#  @retuns TODO
 def __get_mount_point():
         #spaces near {} are here to handle the case where the partition where tuxml is used is \
         result = subprocess.check_output(["cat /proc/mounts | grep \" {} \" ".format(__get_partition())],
@@ -68,6 +83,12 @@ def __get_mount_point():
         return result.split(' ')[0].strip()
 
 
+## @author TODO
+#
+#  @brief TODO
+#  @details TODO
+#
+#  @retuns TODO
 def __get_type_of_disk():
     #TODO Will kernel will always be compiled in the same disk where tuxml script are located?
     disk = __get_mount_point().translate({ord(k): None for k in ("0","1","2","3","4","5","6","7","8","9")})
@@ -81,29 +102,29 @@ def __get_type_of_disk():
     return result.split('\n')[0].strip()
 
 
-# author : LE FLEM Erwan
+## @author LE FLEM Erwan
 #
-# retrieve  informations  about  the  hardware and  return those in a  form of a
-# dictionary (with string both for keys and values).
-# For example, print(get_hardware_details()["cpu"]) will display the CPU's name.
+#  @brief Retrieve informations  about the  hardware and  return those in a  form
+#  of a dictionary (with string both for keys and values).
 #
-# The keys of the returned dictionary are :
-# - cpu The name of the CPU. Can include the frequency in Ghz but not always.
-# - cpu_freq The frequency of the CPU in MHz.
-# - ram the total quantity of Random Access Memory in the system.
-# - arch The architecture of the CPU, e.g x86_64
-# - cpu_cores The number of  physical cores. Those  are the  physical cores, the
-#   virtual ones (i.e hyperthreading) are not counted.
-# - disk_type The type of disk where tuxml scripts are located :
-#   0 for a non mecanical drive (e.g SSD)
-#   1 for a classical mecanical hard disk.
+#  @details For example, print(get_hardware_details()["cpu"]) will display the CPU's name.
+#  The keys of the returned dictionary are :
+#  - cpu The name of the CPU. Can include the frequency in Ghz but not always.
+#  - cpu_freq The frequency of the CPU in MHz.
+#  - ram the total quantity of Random Access Memory in the system.
+#  - arch The architecture of the CPU, e.g x86_64
+#  - cpu_cores The number of  physical cores. Those  are the  physical cores, the
+#    virtual ones (i.e hyperthreading) are not counted.
+#  - disk_type The type of disk where tuxml scripts are located :
+#    0 for a non mecanical drive (e.g SSD)
+#    1 for a classical mecanical hard disk.
 #
-# Note that disk_type is currently not reliable on RAID disk.
-# Note that the CPU cores here is the number of available cores, NOT the number
-# of core actually used during the kernel compilation.
 #
-# return value :
-#   hw The dictionary
+#  @returns A dictionary with the keys listed above
+#
+#  @warning disk_type is currently not reliable on RAID disk.
+#  Note that the CPU cores here is the number of available cores, NOT the number
+#  of core actually used during the kernel compilation.
 def get_hardware_details():
     # TODO refactoring with smaller function
     with open('/proc/cpuinfo') as f:
@@ -134,13 +155,23 @@ def get_hardware_details():
     return hw
 
 
-# TODO enlever la parenthèse à la fin
+## @author TODO
+#
+#  @brief TODO
+#  @details TODO
+#
+#  @retuns TODO
 def __get_libc_version():
         result = subprocess.check_output(["ldd", "--version"], universal_newlines=True)
         return result.strip().split(' ')[3].split('\n')[0].split(')')[0]
 
 
-# TODO enlever la parenthèse à la fin
+## @author TODO
+#
+#  @brief TODO
+#  @details TODO
+#
+#  @retuns TODO
 def __get_gcc_version():
         result = subprocess.check_output(["gcc", "--version"], universal_newlines=True)
         return result.strip().split(' ')[2].split('\n')[0].split(')')[0]
@@ -152,22 +183,21 @@ def __get_tuxml_version():
         return result.split('.py')[1].split('\n')[0].strip()
 
 
-# author : LE FLEM Erwan
+## @author LE FLEM Erwan
 #
-# retrieve informations about the compilation environment.
+#  @brief Retrieve informations about the compilation environment.
 #
-# For  example,  print(get_compilation_details["gcc_version"])  will display the
-# installed version of gcc.
+#  @details For example, print(get_compilation_details["gcc_version"]) will display
+#  the installed version of gcc.
 #
-# The keys of the returned dictionary are :
-# - tuxml_version TuxML version.
-# - libc_version The libs version used.
-# - gcc_version The installed version of gcc.
-# - core_used The number of cores actually used during the compilation process.
-# - incremental_mod True if TuxML didn't erase files from previous compilations.
+#  The keys of the returned dictionary are :
+#    - tuxml_version TuxML version.
+#    - libc_version The libs version used.
+#    - gcc_version The installed version of gcc.
+#    - core_used The number of cores actually used during the compilation process.
+#    - incremental_mod True if TuxML didn't erase files from previous compilations.
 #
-# return value :
-#   comp The dictionary
+#  @returns A dictionary with the keys listed above
 def get_compilation_details():
     brim = ["", ""]
     try:
@@ -192,12 +222,16 @@ def get_compilation_details():
 
 
 
-# author : LE FLEM Erwan
+## @author LE FLEM Erwan
 #
-# Export the environment detail in a csvfile.
+#  @brief Export the environment detail in a csvfile.
 #
-# The export file is tuxml_environment.csv and is stored in the  directory where
-# you are when executing this script.
+#  @details The export file is tuxml_environment.csv and is stored in the directory
+#  where you are when executing this script.
+#
+#  @param os_details  The dictionnary returned by get_os_details()
+#  @param hw_details  The dictionnary returned by get_hardware_details()
+#  @param comp_detais The dictionnary returned by get_compilation_details()
 def export_as_csv(os_details, hw_details, comp_details):
     with open('tuxml_environment.csv', 'w', newline='') as csvfile:
         # merged_dict = {**hw_details, **os_details, **comp_details}
@@ -209,27 +243,31 @@ def export_as_csv(os_details, hw_details, comp_details):
         writer.writerow(merged_dict)
 
 
-# author : LEBRETON Mickaël
+## @author LEBRETON Mickaël
 #
-# Display all the environment's details
+#  @brief Display all the environment's details
+#  @details TODO
+#
+#  @param env_details The environment dictionnary is a the merged dictionnary
+#  between os, hardware and compilation dictionnaries
 def environment_pprinter(env_details):
     for dico in env_details:
-        print(tset.GRAY + " " * 4 + "==> "+ dico)
+        print(tset.COLORS["gray"] + " " * 4 + "==> "+ dico)
         for key in env_details[dico]:
-            print(tset.GRAY + " " * 6 + "--> " + key + ": " + env_details[dico][key])
+            print(tset.COLORS["gray"] + " " * 6 + "--> " + key + ": " + env_details[dico][key])
 
-# author : LEBRETON Mickaël
+
+## @author LEBRETON Mickaël
 #
-# Get all the environment's details thanks to the getters, print them and return
-# the result as a dictionnary.
+#  @brief Get all the environment's details thanks to the getters, print them,
+#  export the .csv and return the result as a dictionnary.
 #
-# The keys are :
-#   - system Result of the system getter function
-#   - hardware Result of the hardware getter function
-#   - compilation Result of the compilation getter function
+#  @details The keys are :
+#    - system Result of the system getter function
+#    - hardware Result of the hardware getter function
+#    - compilation Result of the compilation getter function
 #
-# return value :
-#   env The dictionary
+# @returns A dictionary with the keys listed above
 def get_environment_details():
     tcom.pprint(2, "Getting environment details")
     env = {
@@ -246,7 +284,7 @@ def get_environment_details():
 
     return env
 
-
+# TODO DOC À PARTIR DE LÀ
 def overlay_to_partition():
     inode = subprocess.check_output(["df -i | grep overlay | awk '{print $3}' "], shell=True, universal_newlines=True).strip()
     result = subprocess.check_output(["df -i | grep {} |grep  -v overlay | awk '{{print $1}}'".format(inode)], shell=True, universal_newlines=True)

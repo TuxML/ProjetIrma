@@ -14,5 +14,10 @@ pax_global_header
 *.tar
 core/files/
 paramiko.log
+
 csvgen
 doc/
+
+doc/
+tuxml_logo.png
+
