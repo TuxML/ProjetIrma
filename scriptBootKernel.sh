@@ -20,7 +20,8 @@ cp -rf /TuxML/linux-4.13.3/ $TOP/linux
 cd $TOP/busybox-1.24.2
 mkdir -p $TOP/build/busybox-x86
 make O=$TOP/build/busybox-x86 defconfig
-make O=$TOP/build/busybox-x86 menuconfig
+#make O=$TOP/build/busybox-x86 menuconfig
+echo "CONFIG_STATIC=y" >> $TOP/build/busybox-x86/.config
 
 # Build and install busybox
 cd $TOP/build/busybox-x86
@@ -56,4 +57,5 @@ qemu-system-x86_64 \
   -nographic -append "console=ttyS0" >> log.txt &
 
 # Watch if Boot works or not
+cd ~/..
 ./watchBootKernel.sh
