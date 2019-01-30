@@ -150,7 +150,9 @@ def docker_pull(image, tag=None):
 # @brief Parse the commandline argument
 # @return An object where each attribute is one argument and its value.
 def parser():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description=""  # TODO: Fill the description
+    )
     parser.add_argument(
         "nbcontainer",
         type=int,
@@ -245,12 +247,10 @@ def check_precondition_and_warning(args):
     if args.config is not None \
             or args.linux4_version is not None \
             or args.logs is not None \
-            or args.fetch_kernel is not None \
-            or args.unit_testing:
+            or args.fetch_kernel is not None:
         raise NotImplementedError(
             "Currently unsupported."
         )
-
 
     # warning
     set_prompt_color("Orange")
@@ -305,8 +305,10 @@ def docker_image_update(tag):
     try:
         print("Trying to update docker image...")
         before_digest = get_digest_docker_image(image=_COMPRESSED_IMAGE, tag=tag)
+        set_prompt_color()
         docker_pull(image=_COMPRESSED_IMAGE, tag=tag)
         after_digest = get_digest_docker_image(image=_COMPRESSED_IMAGE, tag=tag)
+        set_prompt_color("Purple")
         if before_digest != after_digest:
             print("Update found, uncompressing...")
             docker_uncompress_image()
@@ -347,7 +349,7 @@ def run_docker_compilation(image, incremental, tiny, config, silent):
         silent = ""
 
     subprocess.call(
-        args="docker exec -t {} /TuxML/runandlog.py {} {} {}".format(
+        args="docker exec -t {} /TuxML/compilation/main.py {} {} {}".format(
             container_id,
             incremental,
             specific_configuration,
@@ -401,6 +403,41 @@ def feedback_user(nbcontainer, nbincremental):
     set_prompt_color()
 
 
+def compilation(image, args):
+    for i in range(args.nbcontainer):
+        if not args.silent:
+            set_prompt_color("Light_Blue")
+            print("\n=============== Docker number ", i, " ===============")
+            set_prompt_color()
+
+        container_id = run_docker_compilation(
+            image,
+            args.incremental,
+            args.tiny,
+            args.config,
+            args.silent
+        )
+        delete_docker_container(container_id)
+
+    feedback_user(args.nbcontainer, args.incremental)
+
+
+def run_unit_testing(image):
+    # Starting the container
+    container_id = subprocess.check_output(
+        args="docker run -i -d {}".format(image),
+        shell=True
+    ).decode('UTF-8')
+    container_id = container_id.split("\n")[0]
+    subprocess.call(
+        args="docker exec -t {} py.test /TuxML/tests "
+             "--cov=\"/TuxML/compilation\"".format(container_id),
+        shell=True
+    )
+    # py.test {} --cov={}
+    delete_docker_container(container_id)
+
+
 if __name__ == "__main__":
     args = parser()
     check_precondition_and_warning(args)
@@ -418,19 +455,7 @@ if __name__ == "__main__":
     # Setting image name to run (useful later with linux4_version)
     image = "{}:{}".format(_IMAGE, tag)
 
-    for i in range(args.nbcontainer):
-        if not args.silent:
-            set_prompt_color("Light_Blue")
-            print("\n=============== Docker number ", i, " ===============")
-            set_prompt_color()
-
-        container_id = run_docker_compilation(
-            image,
-            args.incremental,
-            args.tiny,
-            args.config,
-            args.silent
-        )
-        delete_docker_container(container_id)
-
-    feedback_user(args.nbcontainer, args.incremental)
+    if args.unit_testing:
+        run_unit_testing(image)
+    else:
+        compilation(image, args)

@@ -16,11 +16,12 @@ CONTENT_BASE_IMAGE = {
     'RUN_DEP': "RUN apt-get update && apt-get -qq -y install python3 python3-dev python3-pip python3-setuptools default-libmysqlclient-dev apt-file apt-utils && apt-get install -qq -y --no-install-recommends --download-only " +
             BASIC_DEP,
     'RUN_DEP_FILE': "RUN echo " + BASIC_DEP + " > /dependencies.txt",
-    'RUN_PIP': "RUN pip3 install wheel mysqlclient psutil",
+    'RUN_PIP': "RUN pip3 install wheel mysqlclient psutil pytest pytest-cov",
     'CPRUN_BB': "COPY installBusyBox.sh /installBusyBox.sh\n"
                 "COPY init /init\n"
                 "RUN chmod 777 /installBusyBox.sh\n"
-                "RUN ./installBusyBox.sh",
+                "RUN ./installBusyBox.sh\n"
+                "RUN rm installBusyBox.sh",
     'EXPOSE': "EXPOSE 80",
     'ENV_NAME': "ENV NAME World",
 }

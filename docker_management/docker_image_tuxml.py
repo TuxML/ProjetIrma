@@ -131,6 +131,7 @@ def create_image_tuxml_compressed(tmp_location, tag=None, dependencies_path=None
         image=NAME_IMAGE,
         tag=tag,
         path=tmp_location)
+    os.remove("{}/TuxML.tar.xz".format(tmp_location))
 
 
 ## create_big_image_tuxml_uncompressed
@@ -159,6 +160,7 @@ def create_big_image_tuxml_uncompressed(tmp_location, tag=None):
         tag=tag,
         path=tmp_location
     )
+    os.remove("{}/Dockerfile".format(tmp_location))
 
 
 ## exist_sub_image_tuxml_compressed
@@ -212,25 +214,18 @@ def ask_for_confirmation():
 
 ## create_tuxml_archive
 # @author THOMAS Luis, PICARD Michaël
-# @version 1
+# @version 2
 # @brief Pack all necessary file inside the archive TuxML.tar.xz
 def create_tuxml_archive(path):
-    list_file = [
-        "core/*",
-        "dependences.txt",
-        "core-correlation",
-        "inDocker/*"
-    ]
     cmd = "mkdir {}/TuxML".format(path)
     subprocess.call(args=cmd, shell=True)
-    cmd = "cp -r {} {}/TuxML".format(
-        " ".join(
-            list(map(
-                lambda x: "{}/{}".format(
-                    os.path.dirname(os.path.abspath(__file__)),
-                    x),
-                list_file
-            ))),
+    cmd = "cp -r {}/../compilation {}/TuxML".format(
+        os.path.dirname(os.path.abspath(__file__)),
+        path
+    )
+    subprocess.call(args=cmd, shell=True)
+    cmd = "cp -r {}/../tests {}/TuxML".format(
+        os.path.dirname(os.path.abspath(__file__)),
         path
     )
     subprocess.call(args=cmd, shell=True)
@@ -248,7 +243,7 @@ def create_tuxml_archive(path):
 # @brief Parse the commandline and result the parsed result.
 def parser():
     parser = argparse.ArgumentParser(
-        formatter_class=argparse.RawTextHelpFormatter
+        description=""  # TODO: Fill the description
     )
     parser.add_argument(
         '-p',
@@ -305,4 +300,3 @@ if __name__ == "__main__":
         create_tuxml_archive(args.location)
         create_image_tuxml_compressed(args.location, args.tag, args.dependencies)
         create_big_image_tuxml_uncompressed(args.location, tag=args.tag)
-        os.remove("{}/TuxML.tar.xz".format(args.location))
